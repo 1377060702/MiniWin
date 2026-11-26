@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; script-src 'self'; connect-src *" />
+  <title>Microsoft Edge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="root" class="shell">
+    <div id="dragStrip" class="drag-strip"></div>
+
+    <header id="titlebar">
+      <div class="nav-group">
+        <button id="btnBack" class="iconbtn nav" title="后退" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button id="btnForward" class="iconbtn nav" title="前进" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <button id="btnHome" class="iconbtn nav" title="返回主页">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5" /><path d="M6 10v10h12V10" /><path d="M10 20v-6h4v6" /></svg>
+        </button>
+        <button id="btnHistory" class="iconbtn nav" title="历史记录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v4h4" /><path d="M5.5 16a8 8 0 1 0-1.3-7" /><path d="M12 7v5l3 2" /></svg>
+        </button>
+      </div>
+
+      <div class="drag-space"></div>
+
+      <button id="btnAutoHide" class="iconbtn" title="隐身：鼠标移开后自动隐藏">
+        <svg class="ico-eye" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z" />
+          <circle cx="12" cy="12" r="2.6" />
+        </svg>
+        <svg class="ico-eye-off" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z" />
+          <circle cx="12" cy="12" r="2.6" />
+          <path d="M4 20L20 4" />
+        </svg>
+      </button>
+
+      <button id="btnOpacity" class="iconbtn" title="透明度">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8h9" /><path d="M17 8h3" /><circle cx="15" cy="8" r="2" />
+          <path d="M4 16h3" /><path d="M11 16h9" /><circle cx="9" cy="16" r="2" />
+        </svg>
+      </button>
+
+      <button id="btnTop" class="iconbtn" title="置顶">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8.5 3.5h7v2.6l-1.6 1.1v4.6l3.2 1.9v1.4H15M8.5 3.5v2.6l1.6 1.1v4.6l-3.2 1.9v1.4h6.1" />
+          <path d="M12 13.8V21" />
+        </svg>
+      </button>
+
+      <button id="btnImmersive" class="iconbtn" title="铺满：只显示网页主体（Esc 退出）">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5" /><path d="M20 9V4h-5" />
+          <path d="M4 15v5h5" /><path d="M20 15v5h-5" />
+        </svg>
+      </button>
+
+      <button id="btnMin" class="iconbtn" title="最小化">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+      </button>
+
+      <button id="btnClose" class="iconbtn close" title="关闭（Ctrl+Q）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12" /><path d="M18 6L6 18" /></svg>
+      </button>
+    </header>
+
+    <main id="stage">
+      <section id="empty" class="empty">
+        <div class="drop-card">
+          <div class="device">
+            <div class="device-bar"><i></i><i></i><i></i></div>
+            <div class="device-plus">+</div>
+          </div>
+          <h1>拖拽网页到迷你窗</h1>
+          <p class="sub">帮你守护隐私，轻巧不打扰</p>
+          <div class="or"><span>或输入网址</span></div>
+          <div class="url-row">
+            <input id="urlInput" type="text" placeholder="粘贴链接，回车打开" spellcheck="false" />
+            <button id="btnGo" class="primary">打开</button>
+          </div>
+          <div class="quick-head">
+            <span>常用网站</span>
+            <button id="manageSites" class="textbtn">管理</button>
+          </div>
+          <div id="quickRow" class="quick-row"></div>
+          <button id="addSite" class="add-site">＋ 添加网站</button>
+          <p class="hint">支持拖入 Chrome / Edge 网页链接，无需安装浏览器</p>
+        </div>
+      </section>
+
+      <div id="webWrap" class="web-wrap hidden">
+        <webview id="view" partition="persist:miniwin" webpreferences="nodeIntegration=no, contextIsolation=yes, disableHtmlFullscreenWindowResize=yes" allowpopups></webview>
+      </div>
+
+      <div id="progress" class="progress"></div>
+      <div id="toast" class="toast"></div>
+    </main>
+
+    <div id="immersiveExit" class="immersive-exit">退出铺满 · Esc</div>
+
+    <div id="opacityPanel" class="popover hidden">
+      <div class="pop-head">透明度</div>
+      <div class="pop-row"><label for="contentSlider">内容透明度</label><span id="contentVal">100%</span></div>
+      <input id="contentSlider" type="range" min="10" max="100" step="1" value="100" />
+      <div class="pop-row"><label for="bgSlider">背景透明度</label><span id="bgVal">96%</span></div>
+      <input id="bgSlider" type="range" min="10" max="100" step="1" value="96" />
+      <div class="pop-tip">只改变外观，不影响网页本身</div>
+    </div>
+
+    <div id="historyPanel" class="history-panel hidden">
+      <div class="history-head">
+        <strong>历史记录</strong>
+        <button id="clearHistory" class="textbtn" type="button" disabled>清空</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+
+    <div id="addressPanel" class="address-bar hidden">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.6 2.4 4 5.2 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.2-4-8.5s1.4-6.1 4-8.5z" /></svg>
+      <input id="addressInput" type="text" spellcheck="false" placeholder="输入网址或搜索内容，回车打开" />
+      <button id="addressGo" class="primary small">前往</button>
+    </div>
+
+    <div id="siteEditor" class="modal-backdrop hidden">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="siteEditorTitle">
+        <div class="modal-head">
+          <h2 id="siteEditorTitle">编辑常用网站</h2>
+          <button id="closeSiteEditor" class="iconbtn" title="关闭">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12" /><path d="M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <p class="modal-tip">可修改网站名称和地址，保存后长期保留。</p>
+        <div id="siteEditorRows" class="site-editor-rows"></div>
+        <button id="addSiteRow" class="add-site-row">＋ 添加一个网站</button>
+        <div id="siteEditorError" class="form-error"></div>
+        <div class="modal-actions">
+          <button id="cancelSiteEdit" class="secondary">取消</button>
+          <button id="saveSites" class="primary small">保存</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="rh n" data-dir="n"></div>
+    <div class="rh s" data-dir="s"></div>
+    <div class="rh e" data-dir="e"></div>
+    <div class="rh w" data-dir="w"></div>
+    <div class="rh ne" data-dir="ne"></div>
+    <div class="rh nw" data-dir="nw"></div>
+    <div class="rh se" data-dir="se"></div>
+    <div class="rh sw" data-dir="sw"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

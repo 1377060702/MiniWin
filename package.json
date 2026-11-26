@@ -1,0 +1,49 @@
+{
+  "name": "miniwin",
+  "version": "0.1.0",
+  "description": "QQ 迷你窗风格的悬浮迷你浏览器",
+  "main": "main.js",
+  "author": "ZGX",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.zgx.miniwin",
+    "productName": "MiniWin",
+    "asar": true,
+    "npmRebuild": false,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/icon.png",
+      "assets/tray.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "artifactName": "MiniWin-迷你窗.${ext}",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}

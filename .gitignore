@@ -1,0 +1,11 @@
+# 依赖与打包产物
+node_modules/
+release/
+dist/
+
+# 运行与测试日志
+*.log
+
+# 调试截图（assets 中只保留图标）
+assets/miniwin-*.png
+assets/test-screen.png
