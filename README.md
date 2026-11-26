@@ -1,6 +1,10 @@
 # MiniWin 迷你窗
 
-一个参考 QQ 迷你窗交互的 Windows 悬浮浏览器。使用 Electron + Chromium 网页容器，不依赖本机 Chrome / Edge 的安装状态。
+**摸鱼神器：把网页塞进桌面小角落，鼠标一移开就隐身。**
+
+一个 QQ 迷你窗风格的 Windows 悬浮浏览器。使用 Electron + Chromium 网页容器，不依赖本机 Chrome / Edge 的安装状态。
+
+网页只铺满迷你窗、不显示书签栏和菜单栏；鼠标离开窗口立刻隐身，移回立刻恢复；`Ctrl+Q` 一秒消失，Alt+Tab 里只显示 `Microsoft Edge`。
 
 ## 使用
 
