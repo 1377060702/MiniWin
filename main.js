@@ -7,7 +7,7 @@ const MIN_HEIGHT = 200;
 const DEFAULT_WIDTH = 380;
 const DEFAULT_HEIGHT = 560;
 const HIDDEN_OPACITY = 0.01;
-const WINDOW_TITLE = 'Microsoft Edge';
+const WINDOW_TITLE = '浏览器';
 const HISTORY_LIMIT = 100;
 
 let win = null;

@@ -133,7 +133,7 @@ async function main() {
       history: (await window.mini.getState()).history.map((item) => item.url)
     }))()`);
     check('真实抖音网页保持打开', result.visible && result.url.includes('douyin.com'), result.url);
-    check('抖音网页下 Alt+Tab 标题固定', result.title === 'Microsoft Edge');
+    check('抖音网页下 Alt+Tab 标题固定', result.title === '浏览器');
     check('抖音外部协议不写入历史', result.history.every((url) => !url.startsWith('bytedance:')));
     const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     const target = path.join(__dirname, '..', 'assets', 'miniwin-douyin.png');
@@ -206,7 +206,7 @@ async function main() {
   };
   await navigate('https://example.org/', 'example.org');
   await navigate('https://example.net/', 'example.net');
-  check('网页打开后窗口标题固定', (await evaluate(`document.title`)) === 'Microsoft Edge');
+  check('网页打开后窗口标题固定', (await evaluate(`document.title`)) === '浏览器');
 
   await evaluate(`document.querySelector('#view').executeJavaScript("window.location.href = 'bytedance://miniwin-test';", true).catch(() => {})`);
   await sleep(800);

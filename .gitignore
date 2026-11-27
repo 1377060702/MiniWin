@@ -1,6 +1,7 @@
 # 依赖与打包产物
 node_modules/
 release/
+release-1.0.1/
 dist/
 
 # 运行与测试日志

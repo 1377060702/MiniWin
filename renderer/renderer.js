@@ -611,7 +611,7 @@ function goHome() {
   api.setState({ url: '' });
   webWrap.classList.add('hidden');
   emptyEl.classList.remove('hidden');
-  document.title = 'Microsoft Edge';
+  document.title = '浏览器';
   lastHistoryUrl = '';
   lastHistoryTitle = '';
   updateNav();
@@ -674,7 +674,7 @@ function watchWebview() {
     updateNav();
   });
   view.addEventListener('page-title-updated', (event) => {
-    document.title = 'Microsoft Edge';
+    document.title = '浏览器';
     recordHistory(currentUrl || event.url || '', event.title || '');
   });
   view.addEventListener('did-fail-load', (event) => {
